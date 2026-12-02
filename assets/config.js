@@ -7,4 +7,4 @@
 // window.MARKETLENS_API = "https://something.trycloudflare.com";
 // Only GitHub's copy needs the address. Your own copy stays "".
 
-window.MARKETLENS_API = "https://started-sen-tiny-regularly.trycloudflare.com";
+window.MARKETLENS_API = "https://handled-caused-democratic-final.trycloudflare.com ";
