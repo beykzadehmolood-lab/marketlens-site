@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarketLens · Ask the filings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;1,600&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/chat.css">
+</head>
+<body>
+
+  <div class="bg"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+
+  <!-- Top menu (the same on every page) -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1b1406" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+        </span>
+        MarketLens <small>· by Molood Beykzadeh</small>
+      </a>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="chat.html">Chatbot</a>
+        <a href="team.html">Team</a>
+        <a href="materials.html">Course</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap chat-page">
+
+    <header class="chat-head">
+      <span class="eyebrow"><span class="pulse"></span>PostgreSQL · Chroma · Ollama</span>
+      <h1 class="chat-title">Ask the <span class="gold-text">filings</span></h1>
+      <p class="lead">Plain-English questions about the annual reports of Apple, Microsoft, Alphabet, Amazon, Meta, Nvidia and Tesla, 2018 to 2025. Every answer shows where it came from.</p>
+      <span class="status" id="status"><span class="dot"></span><span id="status-text">Checking the assistant...</span></span>
+    </header>
+
+    <!-- Shown only when the brain cannot be reached -->
+    <div class="offline-note glass" id="offline" hidden>
+      <b>The assistant is offline right now.</b> The language model runs on a laptop rather than a server, so it only answers while that laptop is on and connected.
+    </div>
+
+    <!-- The question box -->
+    <section class="ask-box glass">
+      <textarea id="question" rows="3" placeholder="Why did Nvidia's revenue jump in 2024, and what could stop it?"></textarea>
+      <div class="controls">
+        <div>
+          <span class="label">Company</span>
+          <div class="chips" id="companies">
+            <button class="chip active" data-ticker="">Any</button>
+            <button class="chip" data-ticker="AAPL">Apple</button>
+            <button class="chip" data-ticker="MSFT">Microsoft</button>
+            <button class="chip" data-ticker="GOOGL">Alphabet</button>
+            <button class="chip" data-ticker="AMZN">Amazon</button>
+            <button class="chip" data-ticker="META">Meta</button>
+            <button class="chip" data-ticker="NVDA">Nvidia</button>
+            <button class="chip" data-ticker="TSLA">Tesla</button>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <span class="label">Fiscal year</span>
+            <select id="year">
+              <option value="">Any year</option>
+              <option>2025</option><option>2024</option><option>2023</option><option>2022</option>
+              <option>2021</option><option>2020</option><option>2019</option><option>2018</option>
+            </select>
+          </div>
+          <div class="send-wrap">
+            <span class="hint">Ctrl + Enter</span>
+            <button class="send" id="send" aria-label="Ask">↑</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Example questions: one click fills the box and asks -->
+    <div class="examples">
+      <span class="label">Try one</span>
+      <button class="example" data-ticker="NVDA" data-question="Why did Nvidia's revenue grow, and what could stop it?">Nvidia: growth and risks</button>
+      <button class="example" data-ticker="AAPL" data-question="How did Apple's net income change from 2018 to 2025?">Apple: profit over time</button>
+      <button class="example" data-ticker="TSLA" data-question="What are Tesla's biggest risk factors?">Tesla: biggest risks</button>
+      <button class="example" data-ticker="MSFT" data-question="What does Microsoft say about AI in its business?">Microsoft: AI in the business</button>
+    </div>
+
+    <!-- The answer appears here -->
+    <section class="result glass" id="result" hidden>
+      <div class="result-head"><span class="label">Answer</span><span class="time" id="time"></span></div>
+      <div class="answer" id="answer"></div>
+      <div class="sources-wrap">
+        <span class="label">Sources</span>
+        <ul class="sources" id="sources"></ul>
+      </div>
+    </section>
+
+    <p class="disclaimer">Answers are written by a small local AI model and can contain mistakes. Check important numbers in the original filing.</p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>MarketLens · DataRoadmap · API to Production</span>
+      <span class="sig">crafted by Molood Beykzadeh</span>
+    </div>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+/* MarketLens - extra look for the chatbot page (chat.html) */
+
+[hidden] { display: none !important; }
+
+.chat-page { max-width: 860px; padding-top: 64px; padding-bottom: 80px; }
+.chat-head { text-align: center; margin-bottom: 28px; }
+.chat-title { font-size: clamp(40px, 7vw, 76px); margin: 22px 0 16px; }
+
+/* Ready / offline pill */
+.status {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+  padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--glass); font-size: 13px; color: var(--muted);
+}
+.status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
+.status.ready { color: var(--up); border-color: rgba(95, 211, 165, 0.35); }
+.status.ready .dot { background: var(--up); box-shadow: 0 0 12px var(--up); }
+.status.offline { color: var(--down); border-color: rgba(255, 122, 107, 0.35); }
+.status.offline .dot { background: var(--down); }
+
+.offline-note { padding: 16px 20px; margin-bottom: 18px; color: var(--muted); font-size: 14px; border-color: rgba(232, 199, 122, 0.3); }
+.offline-note b { color: var(--gold); }
+
+/* The question box */
+.ask-box { padding: 20px; }
+.ask-box textarea {
+  width: 100%; min-height: 90px; resize: vertical;
+  background: transparent; border: none; outline: none;
+  color: var(--text); font: inherit; font-size: 17px; line-height: 1.6;
+}
+.ask-box textarea::placeholder { color: var(--dim); }
+.controls { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 16px; display: flex; flex-direction: column; gap: 14px; }
+.label { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip, .example {
+  font: inherit; font-size: 13px; color: var(--muted); cursor: pointer;
+  background: var(--glass); border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 14px; transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.chip:hover, .example:hover { color: var(--text); border-color: var(--line-strong); }
+.chip.active { color: #1b1406; background: linear-gradient(135deg, var(--gold), var(--gold-2)); border-color: transparent; }
+.row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+select { font: inherit; font-size: 14px; color: var(--text); background: #0d0f14; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.send-wrap { display: flex; align-items: center; gap: 12px; }
+.hint { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+.send {
+  width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer;
+  font-size: 20px; font-weight: 700; color: #1b1406;
+  background: linear-gradient(135deg, #fff0c2, var(--gold) 40%, var(--gold-2));
+  box-shadow: 0 8px 30px -8px rgba(232, 199, 122, 0.7); transition: transform 0.2s;
+}
+.send:hover { transform: translateY(-2px) scale(1.05); }
+.send:disabled { opacity: 0.5; cursor: wait; transform: none; }
+
+/* Example questions */
+.examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 28px; }
+.examples .label { margin: 0 6px 0 0; }
+
+/* The answer */
+.result { padding: 24px; margin-bottom: 20px; }
+.result-head { display: flex; justify-content: space-between; }
+.time { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+.answer { white-space: pre-wrap; font-size: 16px; line-height: 1.75; color: var(--text); margin-bottom: 20px; }
+.result.loading .answer { color: var(--gold); animation: breathe 1.6s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: 0.45; } }
+.sources-wrap { border-top: 1px solid var(--line); padding-top: 14px; }
+.sources { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.sources li { font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: rgba(232, 199, 122, 0.04); }
+.disclaimer { text-align: center; font-size: 12px; color: var(--dim); }
+
+/* A small shake when you press send with an empty box */
+.shake { animation: shake 0.4s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }

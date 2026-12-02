@@ -1,0 +1,37 @@
+/* MarketLens - extra look for the team page (team.html) */
+
+[hidden] { display: none !important; }
+
+.team-page { padding-top: 64px; padding-bottom: 80px; }
+.team-head { text-align: center; margin-bottom: 40px; }
+.team-title { font-size: clamp(40px, 7vw, 76px); margin: 22px 0 16px; }
+
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.person { padding: 28px; text-align: center; transition: transform 0.35s, border-color 0.35s; }
+.person:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+
+/* Round picture, or golden initials when there is no photo */
+.avatar {
+  width: 96px; height: 96px; margin: 0 auto 18px; border-radius: 50%;
+  display: grid; place-items: center; overflow: hidden;
+  font-family: var(--serif); font-size: 34px; font-weight: 600; color: #1b1406;
+  background: linear-gradient(135deg, #fff0c2, var(--gold) 45%, var(--gold-3));
+  box-shadow: 0 0 0 4px rgba(232, 199, 122, 0.12), 0 0 40px rgba(232, 199, 122, 0.25);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.person h3 { font-family: var(--serif); font-size: 24px; font-weight: 600; margin-bottom: 4px; }
+.person .role { font-family: var(--mono); font-size: 12px; color: var(--gold); margin-bottom: 14px; }
+.person .bio { color: var(--muted); font-size: 15px; }
+.person .person-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.person .person-links a {
+  font-size: 13px; color: var(--text); padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--glass); transition: border-color 0.2s;
+}
+.person .person-links a:hover { border-color: var(--line-strong); }
+
+.join-note { text-align: center; margin-top: 36px; color: var(--dim); font-size: 14px; }
+.join-note code { font-family: var(--mono); color: var(--gold); }
+.team-error { max-width: 720px; margin: 0 auto; padding: 22px 24px; color: var(--muted); border-color: rgba(255, 122, 107, 0.35); }
+.team-error b { color: var(--down); }
+.team-error .reason { display: block; margin-top: 8px; font-family: var(--mono); font-size: 12px; color: var(--dim); }

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarketLens · The journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;1,600&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/course.css">
+</head>
+<body>
+
+  <div class="bg"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+
+  <!-- Top menu (the same on every page) -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1b1406" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+        </span>
+        MarketLens <small>· by Molood Beykzadeh</small>
+      </a>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="chat.html">Chatbot</a>
+        <a href="team.html">Team</a>
+        <a href="materials.html">Course</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap course-page">
+
+    <header class="course-head">
+      <span class="eyebrow"><span class="pulse"></span>DataRoadmap · API to Production</span>
+      <h1 class="course-title">The <span class="gold-text">journey</span></h1>
+      <p class="lead">Seven layers, built one session at a time: from raw government data to a website anyone can open.</p>
+    </header>
+
+    <section class="timeline">
+
+      <article class="glass step reveal">
+        <span class="num">1</span>
+        <div class="step-top"><span class="layer">Layer 1 · Data source</span><span class="badge">done</span></div>
+        <h3>Straight from <span>SEC EDGAR</span></h3>
+        <p>Downloaded the annual reports (10-K) of seven companies for 2018 to 2025: the company facts as JSON and all 56 filings as HTML.</p>
+        <div class="tools"><span>SEC EDGAR API</span><span>requests</span><span>JSON</span></div>
+      </article>
+
+      <article class="glass step reveal">
+        <span class="num">2</span>
+        <div class="step-top"><span class="layer">Layer 2 · Pipeline</span><span class="badge">done</span></div>
+        <h3>Download, clean, <span>chunk, embed</span></h3>
+        <p>Pulled Item 1 (Business), Item 1A (Risk Factors) and Item 7 (MD&amp;A) out of every filing, cut them into passages of about 1,000 characters, and turned each passage into a vector.</p>
+        <div class="tools"><span>BeautifulSoup</span><span>sentence-transformers</span></div>
+      </article>
+
+      <article class="glass step reveal">
+        <span class="num">3</span>
+        <div class="step-top"><span class="layer">Layer 3 · Storage</span><span class="badge">done</span></div>
+        <h3>Numbers and <span>words</span></h3>
+        <p>12,810 financial facts in PostgreSQL (companies, filings, financial_facts), and 14,791 text passages in Chroma, the vector database.</p>
+        <div class="tools"><span>PostgreSQL 18</span><span>pgAdmin</span><span>ChromaDB</span></div>
+      </article>
+
+      <article class="glass step reveal">
+        <span class="num">4</span>
+        <div class="step-top"><span class="layer">Layer 4 · AI models</span><span class="badge">done</span></div>
+        <h3>A model that <span>reads</span>, one that <span>writes</span></h3>
+        <p>An embedding model finds the passages closest to a question; a small language model running on the laptop writes the answer. No API key, and nothing leaves the machine.</p>
+        <div class="tools"><span>all-MiniLM-L6-v2</span><span>Ollama</span><span>llama3.2</span></div>
+      </article>
+
+      <article class="glass step reveal">
+        <span class="num">5</span>
+        <div class="step-top"><span class="layer">Layer 5 · Backend</span><span class="badge">done</span></div>
+        <h3>One <span>door</span></h3>
+        <p>FastAPI with GET /health and POST /ask. The door passes each question to ask.py, the brain that mixes figures from PostgreSQL with passages from Chroma.</p>
+        <div class="tools"><span>FastAPI</span><span>uvicorn</span><span>main.py</span><span>ask.py</span></div>
+      </article>
+
+      <article class="glass step reveal">
+        <span class="num">6</span>
+        <div class="step-top"><span class="layer">Layer 6 · Frontend</span><span class="badge">done</span></div>
+        <h3>The <span>page</span></h3>
+        <p>A page in the browser: pick a company and a year, ask in plain English, and read the answer with its sources.</p>
+        <div class="tools"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      </article>
+
+      <article class="glass step now reveal">
+        <span class="num">7</span>
+        <div class="step-top"><span class="layer">Layer 7 · Production</span><span class="badge">now</span></div>
+        <h3>Where it <span>lives</span></h3>
+        <p>This website, published on GitHub Pages, with a tunnel so the chatbot on the laptop can answer people anywhere.</p>
+        <div class="tools"><span>GitHub Pages</span><span>Cloudflare Tunnel</span><span>CORS</span></div>
+      </article>
+
+    </section>
+
+    <div class="glass course-note reveal">
+      <p>Layers 1 to 6 were things to write. Layer 7 is about where it all lives, and who can reach it.</p>
+      <small>Module 6.1 · Where it lives</small>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>MarketLens · DataRoadmap · API to Production</span>
+      <span class="sig">crafted by Molood Beykzadeh</span>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>
