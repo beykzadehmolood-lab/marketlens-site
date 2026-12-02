@@ -47,7 +47,7 @@ function start() {
   var seen = {};
   data.facts.forEach(function (f) { seen[f.tag + "|" + f.unit] = true; });
   measures = Object.keys(seen).sort();
-  chosenMeasure = measures[0];
+  chosenMeasure = pickStartMeasure();   // was: measures[0], the first one A to Z
 
   // one chip per company, all switched on
   tickers.forEach(function (t) {
@@ -69,6 +69,27 @@ function start() {
 
   fillMeasureList("");
   draw();
+}
+
+// The measure the page opens on.
+// A to Z put "AccountsAndNotesReceivableNet" first, and only Tesla reports it.
+// Better: open on net income (all 7 companies report it), or else on the
+// measure that the most companies report.
+var START_MEASURE = "NetIncomeLoss|USD";
+function pickStartMeasure() {
+  if (measures.indexOf(START_MEASURE) !== -1) { return START_MEASURE; }
+  var companiesPerMeasure = {};
+  data.facts.forEach(function (f) {
+    var m = f.tag + "|" + f.unit;
+    if (!companiesPerMeasure[m]) { companiesPerMeasure[m] = {}; }
+    companiesPerMeasure[m][f.ticker] = true;
+  });
+  var best = measures[0], bestCount = 0;
+  measures.forEach(function (m) {
+    var count = Object.keys(companiesPerMeasure[m]).length;
+    if (count > bestCount) { best = m; bestCount = count; }
+  });
+  return best;
 }
 
 // ---------- 3) The measure list (with search) ----------
